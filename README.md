@@ -39,17 +39,6 @@ Compose, simplifying setup and making it easier to get started.
 
 **[Run the local simulation →](https://github.com/Cooper-Yu/piper-tictactoe-sim#quick-start)**
 
-## Choose how to run
-
-| Goal | Start here |
-| --- | --- |
-| Run the standalone simulation locally | [Docker simulation repository](https://github.com/Cooper-Yu/piper-tictactoe-sim) — simulation and application images, Compose setup and source. |
-| Use the physical Piper through The Construct | [Cloud setup below](#run-on-the-construct) — uses this repository and the rosject's robot environment. |
-| Develop against the existing course simulation | [GUI launch guide](tictactoe_gui/README.md) and [motion package](tictactoe_motion/README.md). |
-
-The Docker simulation edition is maintained separately. Its setup supports
-Windows PowerShell and Ubuntu WSL and uses its own scene, configuration and licenses.
-
 ## Run on The Construct
 
 ### Requirements
