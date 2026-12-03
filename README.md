@@ -25,7 +25,7 @@ detector, and HTML/CSS/JavaScript. Gazebo supports simulation workflows.
 
 ## Real robot demonstrations
 
-Recorded on the physical Piper through The Construct. Videos shown at 8¡Á playback.
+Recorded on the physical Piper through The Construct. Videos shown at 8Ã— playback.
 
 ### Tic-tac-toe and winning line
 
@@ -33,7 +33,7 @@ The robot plays a game and draws the winning line on the tablet.
 
 https://github.com/user-attachments/assets/4fd1d841-5ea6-4b22-a5df-d2e48083a34e
 
-### Freehand ¡ª Love You
+### Freehand â€” Love You
 
 Freehand strokes drawn in Canvas and traced by the physical robot.
 
@@ -55,7 +55,7 @@ Compose, simplifying setup and making it easier to get started.
 
 **[Run the local simulation â†’](https://github.com/Cooper-Yu/piper-tictactoe-sim#quick-start)**
 
-Simulation videos shown at 8¡Á playback.
+Simulation videos shown at 8Ã— playback.
 
 ### Tic-tac-toe with live detection
 
