@@ -4,7 +4,7 @@ A ROS 2 application that lets a Piper robotic arm draw on a writing tablet and
 play X/O board games through a browser interface. It combines robot motion,
 camera-based mark detection, board calibration and game coordination.
 
-[Run the Docker simulation](https://github.com/Cooper-Yu/piper-tictactoe-sim#quick-start)
+[Try it locally](#local-simulation)
 · [Run on The Construct](#run-on-the-construct)
 · [Explore the code](#repository-structure)
 
@@ -22,6 +22,22 @@ region; detecting an X/O mark and calibrating robot coordinates are separate ste
 
 **Built with:** Python, ROS 2 Humble, MoveIt 2, OpenCV, a fine-tuned YOLO26n
 detector, and HTML/CSS/JavaScript. Gazebo supports simulation workflows.
+
+## Local simulation
+
+To make the project accessible to users without access to The Construct's
+physical Piper robot, we built an independent Gazebo simulation and a companion
+browser application for local deployment.
+
+The simulation recreates the main interaction workflow of the real-robot project:
+calibrate the drawing area, draw with the robotic arm, recognize X/O marks and
+play board games through the Calibration, Canvas and Arena interfaces. This lets
+users explore a similar hands-on experience on their own computer.
+
+Both services are packaged as Docker images and started together with Docker
+Compose, simplifying setup and making it easier to get started.
+
+**[Run the local simulation →](https://github.com/Cooper-Yu/piper-tictactoe-sim#quick-start)**
 
 ## Choose how to run
 
