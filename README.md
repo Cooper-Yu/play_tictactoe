@@ -62,18 +62,6 @@ No The Construct account or subscription is required for local use.
 See The Construct's [robot connection guide](https://www.theconstruct.ai/how-to-connect-your-robot-to-the-construct/)
 for the connection panel. Use the lab's existing robot registration and environment.
 
-The application expects `/joint_states` and `/camera/D435/color/image_raw`.
-A visible lab video alone does not confirm that these ROS topics are available;
-the input check in step 5 verifies recent joint and camera messages.
-
-The commands below require the Piper ROS 2 Humble robot environment, including
-the robot bridge, camera driver and official MoveIt configuration. They reuse the cloud's installed PyTorch, OpenCV and ROS packages; they do not provision
-a complete robot environment from an empty machine.
-
-Before replacing an existing checkout, back up its `data/` directory. Recorded
-poses, screenshots and game records are excluded from Git and are not restored
-by cloning. Check the board corners and drawing height for the current physical setup.
-
 ### 2. Get the source
 
 For a new checkout in the standard rosject workspace:
@@ -113,6 +101,9 @@ The application script does not start robot drivers, enable the arm or start Mov
 
 ### 5. Check inputs and start the web application
 
+The launcher checks for recent messages on `/joint_states` and
+`/camera/D435/color/image_raw` before starting the application.
+
 From the repository root:
 
 ```bash
@@ -139,8 +130,10 @@ Open the URL returned by `webpage_address`:
 | Canvas | `/canvas` |
 | Arena | `/game/` |
 
-Startup does not enable or move the arm. Confirm live feedback, pose records and
-board calibration before issuing movement. The launch uses gateway port `7000`
+In **Calibration**, verify the recorded poses, board corners and drawing height
+for the current physical setup before issuing movement.
+
+Startup does not enable or move the arm. The launch uses gateway port `7000`
 and loopback service ports `8765` and `8775`; run one instance at a time.
 
 For output paths, camera-grid configuration and launch arguments, see the

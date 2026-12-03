@@ -271,6 +271,11 @@ session changes. Startup and restoring the completed display issue no motion.
 
 ### Cloud-only real-robot GUIs
 
+When replacing an existing checkout, back up its `data/` directory first.
+Recorded poses, screenshots and game records are excluded from Git and are not
+restored by cloning. Recheck board corners and drawing height for the current
+physical setup before moving the robot.
+
 All three GUIs and YOLO inference can run inside the rosject. Local Python,
 WSL servers and a local GPU are not required by this deployment.
 
