@@ -274,6 +274,33 @@ session changes. Startup and restoring the completed display issue no motion.
 All three GUIs and YOLO inference can run inside the rosject. Local Python,
 WSL servers and a local GPU are not required by this deployment.
 
+Recommended entry from the standard checkout at `~/ros2_ws/src/play_tictactoe`:
+
+```bash
+bash scripts/start_robot_studio.sh --setup
+```
+
+Connect the platform's physical robot and camera, then start the official
+MoveGroup in another terminal if it is not already running:
+
+```bash
+ros2 launch piper_with_gripper_moveit move_group.launch.py
+```
+
+Back in the checkout, start the application:
+
+```bash
+bash scripts/start_robot_studio.sh "$(webpage_address)"
+```
+
+Use `--check` instead of the URL for a read-only startup-input check. The script
+expects `/joint_states`, `/camera/D435/color/image_raw` and one MoveGroup node.
+It does not install camera drivers or start/enable hardware. A missing topic
+requires checking the platform connection, driver and ROS domain. The backend
+still performs its controller, TF, planning and execution checks.
+
+The manual setup below shows the underlying steps. Its shell must have the
+correct robot communication environment and no stale workspace overlays.
 The robot bridge, camera and the real MoveGroup must already be running.
 Install the additional Python packages into the repository-local directory,
 not the system Python environment:

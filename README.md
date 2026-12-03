@@ -44,7 +44,8 @@ Compose, simplifying setup and making it easier to get started.
 ### Requirements
 
 Use the existing ROS 2 Humble rosject with the physical Piper bridge, camera and
-real MoveGroup already running in the same ROS domain. The following commands
+real MoveGroup available. Connect them in the same ROS domain before starting
+the application. The following commands
 reuse the cloud's installed PyTorch, OpenCV and ROS packages; they do not provision
 a complete robot environment from an empty machine.
 
@@ -62,34 +63,57 @@ git clone https://github.com/Cooper-Yu/play_tictactoe.git
 cd play_tictactoe
 ```
 
-### 2. Install the project-local Python dependencies
+### 2. Install dependencies and build
 
 ```bash
-python3 -m pip install --target .cloud-python --no-deps \
-  -r tictactoe_gui/config/cloud-requirements.txt
+bash scripts/start_robot_studio.sh --setup
 ```
 
-This installs NumPy **1.26.4** and Ultralytics **8.4.138** in `.cloud-python/`.
-The real-game launch file adds that directory to its child processes' Python
-path, preserving the cloud's system environment. Repeat this step after a fresh clone.
+This installs NumPy **1.26.4** and Ultralytics **8.4.138** in the project-local
+`.cloud-python/` directory, then builds the application in `~/ros2_ws`. System
+Python packages are unchanged. Run setup after a fresh clone and after changing
+requirements or source code. It reuses the rosject's PyTorch, OpenCV and ROS packages.
 
 The default X/O model is included at `tictactoe_perception/models/xo_newest.pt`
 and is installed with the perception package.
 
-### 3. Build the application
+### 3. Connect the robot, camera and MoveGroup
+
+Use The Construct's real-robot connection controls to connect the Piper and its
+camera. The application expects `/joint_states` and
+`/camera/D435/color/image_raw`. A missing topic means the corresponding
+driver/bridge is not publishing or is not visible in this ROS domain; installing
+the application dependencies does not create it.
+
+Start the official MoveGroup in a **separate terminal**, with the platform's
+robot environment loaded:
 
 ```bash
-cd ~/ros2_ws
-source /opt/ros/humble/setup.bash
-colcon build --base-paths src/play_tictactoe --packages-up-to tictactoe_gui
-source install/setup.bash
+ros2 launch piper_with_gripper_moveit move_group.launch.py
 ```
 
-### 4. Start the web application
+If MoveGroup is already running, reuse it. If the package cannot be found, check
+the platform's workspace/environment before installing or replacing robot packages.
+The application script does not start robot drivers, enable the arm or start MoveGroup.
+
+### 4. Check inputs and start the web application
+
+From the repository root:
 
 ```bash
-ros2 launch tictactoe_gui robot_games_real.launch.py \
-  public_url:="$(webpage_address)"
+bash scripts/start_robot_studio.sh "$(webpage_address)"
+```
+
+The launcher clears stale overlay paths, loads Humble and the standard workspace,
+uses Cyclone DDS, and checks Python dependencies, occupied application ports,
+one MoveGroup node and recent joint/camera messages before starting the GUIs.
+It preserves `ROS_DOMAIN_ID` and `CYCLONEDDS_URI`; use settings matching the platform bridge.
+Missing inputs produce a diagnostic instead of automatic driver installation.
+
+For checks only:
+
+```bash
+bash scripts/start_robot_studio.sh --check
 ```
 
 Open the URL returned by `webpage_address`:
@@ -106,7 +130,8 @@ and loopback service ports `8765` and `8775`; run one instance at a time.
 
 For output paths, camera-grid configuration and launch arguments, see the
 [cloud deployment guide](tictactoe_gui/README.md#cloud-only-real-robot-guis).
-The clean-reclone cloud workflow has not been revalidated as part of this README update.
+The scripts have local checks; clean-reclone deployment on the current cloud
+robot environment still needs validation.
 
 ## Repository structure
 
@@ -118,6 +143,7 @@ The clean-reclone cloud workflow has not been revalidated as part of this README
 | `tictactoe_driver/` | Assemble motion components for simulation or the real robot. |
 | `tictactoe_perception/` | Image processing, X/O models and stable move observation. |
 | `tictactoe_gui/` | Browser pages, web backends and launch entry points. |
+| `scripts/` | Cloud dependency setup, startup input checks and application launch. |
 | `tools/` | Simulation session management and dataset/development utilities. |
 
 ## Documentation
