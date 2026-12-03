@@ -122,6 +122,8 @@ For checks only:
 bash scripts/start_robot_studio.sh --check
 ```
 
+### 6. Open the interface and calibrate
+
 Open the URL returned by `webpage_address`:
 
 | Page | URL path |
