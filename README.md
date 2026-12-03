@@ -72,9 +72,7 @@ https://github.com/user-attachments/assets/84678f48-59c4-4111-a341-774c038ea0d1
 ## Run on The Construct
 
 The following steps require a [The Construct account](https://app.theconstruct.ai/)
-and an active subscription or course license that includes access to the **Piper
-real-robot lab**. Confirm lab access with The Construct before subscribing;
-available labs depend on your account's permissions.
+and an active **PRO subscription** to connect to the physical Piper robot.
 
 We also provide a **locally deployable simulation and its source code**, so you can
 try the project without a The Construct subscription:
