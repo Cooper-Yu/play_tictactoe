@@ -4,7 +4,8 @@ A ROS 2 application that lets a Piper robotic arm draw on a writing tablet and
 play X/O board games through a browser interface. It combines robot motion,
 camera-based mark detection, board calibration and game coordination.
 
-[Run on The Construct](#run-on-the-construct)
+[Technical Walkthrough](https://www.youtube.com/watch?v=x_A_kr5oES8)
+· [Run on The Construct](#run-on-the-construct)
 · [Explore the code](#repository-structure)
 
 ## What it does
