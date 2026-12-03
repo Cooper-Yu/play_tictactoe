@@ -23,6 +23,22 @@ region; detecting an X/O mark and calibrating robot coordinates are separate ste
 **Built with:** Python, ROS 2 Humble, MoveIt 2, OpenCV, a fine-tuned YOLO26n
 detector, and HTML/CSS/JavaScript. Gazebo supports simulation workflows.
 
+## Real robot demonstrations
+
+Recorded on the physical Piper through The Construct. Videos shown at 8¡Á playback.
+
+### Tic-tac-toe and winning line
+
+The robot plays a game and draws the winning line on the tablet.
+
+https://github.com/user-attachments/assets/4fd1d841-5ea6-4b22-a5df-d2e48083a34e
+
+### Freehand ¡ª Love You
+
+Freehand strokes drawn in Canvas and traced by the physical robot.
+
+https://github.com/user-attachments/assets/78ed6b0f-e5d6-463b-bea4-371def1664fb
+
 ## Local simulation
 
 To make the project accessible to users without access to The Construct's
@@ -38,6 +54,20 @@ Both services are packaged as Docker images and started together with Docker
 Compose, simplifying setup and making it easier to get started.
 
 **[Run the local simulation â†’](https://github.com/Cooper-Yu/piper-tictactoe-sim#quick-start)**
+
+Simulation videos shown at 8¡Á playback.
+
+### Tic-tac-toe with live detection
+
+The simulated robot draws the grid and plays a game, with live X/O detections in the camera view.
+
+https://github.com/user-attachments/assets/2c56c195-379e-4510-b2d8-7e52bc9b3645
+
+### Freehand drawing
+
+A heart drawn in Canvas and traced on the simulated tablet.
+
+https://github.com/user-attachments/assets/84678f48-59c4-4111-a341-774c038ea0d1
 
 ## Run on The Construct
 
