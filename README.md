@@ -4,8 +4,7 @@ A ROS 2 application that lets a Piper robotic arm draw on a writing tablet and
 play X/O board games through a browser interface. It combines robot motion,
 camera-based mark detection, board calibration and game coordination.
 
-[Try it locally](#local-simulation)
-· [Run on The Construct](#run-on-the-construct)
+[Run on The Construct](#run-on-the-construct)
 · [Explore the code](#repository-structure)
 
 ## What it does
@@ -39,44 +38,16 @@ Freehand strokes drawn in Canvas and traced by the physical robot.
 
 https://github.com/user-attachments/assets/78ed6b0f-e5d6-463b-bea4-371def1664fb
 
-## Local simulation
-
-To make the project accessible to users without access to The Construct's
-physical Piper robot, we built an independent Gazebo simulation and a companion
-browser application for local deployment.
-
-The simulation recreates the main interaction workflow of the real-robot project:
-calibrate the drawing area, draw with the robotic arm, recognize X/O marks and
-play board games through the Calibration, Canvas and Arena interfaces. This lets
-users explore a similar hands-on experience on their own computer.
-
-Both services are packaged as Docker images and started together with Docker
-Compose, simplifying setup and making it easier to get started.
-
-**[Run the local simulation →](https://github.com/Cooper-Yu/piper-tictactoe-sim#quick-start)**
-
-Simulation videos shown at 8× playback.
-
-### Tic-tac-toe with live detection
-
-The simulated robot draws the grid and plays a game, with live X/O detections in the camera view.
-
-https://github.com/user-attachments/assets/2c56c195-379e-4510-b2d8-7e52bc9b3645
-
-### Freehand drawing
-
-A heart drawn in Canvas and traced on the simulated tablet.
-
-https://github.com/user-attachments/assets/84678f48-59c4-4111-a341-774c038ea0d1
-
 ## Run on The Construct
 
 The following steps require a [The Construct account](https://app.theconstruct.ai/)
 and an active **PRO subscription** to connect to the physical Piper robot.
 
-We also provide a **locally deployable simulation and its source code**, so you can
-try the project without a The Construct subscription:
-[Run the local simulation](https://github.com/Cooper-Yu/piper-tictactoe-sim#quick-start).
+For users without access to the real robot, we provide an **independently built
+Gazebo simulation and companion application** for local deployment. Explore the
+same drawing, calibration and game workflows on your own computer:
+[Local simulation, demos and source code](https://github.com/Cooper-Yu/piper-tictactoe-sim).
+No The Construct account or subscription is required for local use.
 
 ### 1. Open the platform and connect the real robot
 
