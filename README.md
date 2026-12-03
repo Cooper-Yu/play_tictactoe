@@ -4,24 +4,17 @@ A ROS 2 application that lets a Piper robotic arm draw on a writing tablet and
 play X/O board games through a browser interface. It combines robot motion,
 camera-based mark detection, board calibration and game coordination.
 
-[Technical Walkthrough](https://www.youtube.com/watch?v=x_A_kr5oES8)
+[Technical Walkthrough](#technical-walkthrough)
 · [Run on The Construct](#run-on-the-construct)
 · [Explore the code](#repository-structure)
 
-## What it does
+## Technical Walkthrough
 
-| Interface | Main functions |
-| --- | --- |
-| **Calibration** | View the camera, select the board region, record poses and configure the drawing area. |
-| **Canvas** | Draw freehand strokes or load illustrations for the robot to trace. |
-| **Arena** | Play X/O games using board rules, move selection and camera-based mark recognition. |
+A technical presentation of the project's system architecture and implementation,
+covering robot motion, camera-based X/O detection, calibration, and the browser
+interfaces, followed by Q&A.
 
-The motion layer plans and checks trajectories, verifies execution feedback and
-handles stops. Camera detections are mapped to cells within the selected board
-region; detecting an X/O mark and calibrating robot coordinates are separate steps.
-
-**Built with:** Python, ROS 2 Humble, MoveIt 2, OpenCV, a fine-tuned YOLO26n
-detector, and HTML/CSS/JavaScript. Gazebo supports simulation workflows.
+[Watch the technical walkthrough on YouTube](https://www.youtube.com/watch?v=x_A_kr5oES8).
 
 ## Real robot demonstrations
 
