@@ -71,19 +71,32 @@ https://github.com/user-attachments/assets/84678f48-59c4-4111-a341-774c038ea0d1
 
 ## Run on The Construct
 
-### Requirements
+### 1. Open the platform and connect the real robot
 
-Use the existing ROS 2 Humble rosject with the physical Piper bridge, camera and
-real MoveGroup available. Connect them in the same ROS domain before starting
-the application. The following commands
-reuse the cloud's installed PyTorch, OpenCV and ROS packages; they do not provision
+1. Sign in to [The Construct](https://app.theconstruct.ai/).
+2. Open **Real Robot Lab**, select the Piper lab available to your account, and
+   book a session if required. This workflow requires access to the physical Piper lab.
+3. Run the ROS 2 Humble rosject configured for that Piper lab.
+4. Inside the rosject, open the robot connection panel from the bottom toolbar,
+   select the Piper and click **Connect** during your session.
+5. Confirm that the lab camera view is available and the robot connection is active.
+
+See The Construct's [robot connection guide](https://www.theconstruct.ai/how-to-connect-your-robot-to-the-construct/)
+for the connection panel. Use the lab's existing robot registration and environment.
+
+The application expects `/joint_states` and `/camera/D435/color/image_raw`.
+A visible lab video alone does not confirm that these ROS topics are available;
+the input check in step 5 verifies recent joint and camera messages.
+
+The commands below require the Piper ROS 2 Humble robot environment, including
+the robot bridge, camera driver and official MoveIt configuration. They reuse the cloud's installed PyTorch, OpenCV and ROS packages; they do not provision
 a complete robot environment from an empty machine.
 
 Before replacing an existing checkout, back up its `data/` directory. Recorded
 poses, screenshots and game records are excluded from Git and are not restored
 by cloning. Check the board corners and drawing height for the current physical setup.
 
-### 1. Get the source
+### 2. Get the source
 
 For a new checkout in the standard rosject workspace:
 
@@ -93,7 +106,7 @@ git clone https://github.com/Cooper-Yu/play_tictactoe.git
 cd play_tictactoe
 ```
 
-### 2. Install dependencies and build
+### 3. Install dependencies and build
 
 ```bash
 bash scripts/start_robot_studio.sh --setup
@@ -107,13 +120,7 @@ requirements or source code. It reuses the rosject's PyTorch, OpenCV and ROS pac
 The default X/O model is included at `tictactoe_perception/models/xo_newest.pt`
 and is installed with the perception package.
 
-### 3. Connect the robot, camera and MoveGroup
-
-Use The Construct's real-robot connection controls to connect the Piper and its
-camera. The application expects `/joint_states` and
-`/camera/D435/color/image_raw`. A missing topic means the corresponding
-driver/bridge is not publishing or is not visible in this ROS domain; installing
-the application dependencies does not create it.
+### 4. Start MoveGroup
 
 Start the official MoveGroup in a **separate terminal**, with the platform's
 robot environment loaded:
@@ -126,7 +133,7 @@ If MoveGroup is already running, reuse it. If the package cannot be found, check
 the platform's workspace/environment before installing or replacing robot packages.
 The application script does not start robot drivers, enable the arm or start MoveGroup.
 
-### 4. Check inputs and start the web application
+### 5. Check inputs and start the web application
 
 From the repository root:
 
