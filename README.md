@@ -71,6 +71,15 @@ https://github.com/user-attachments/assets/84678f48-59c4-4111-a341-774c038ea0d1
 
 ## Run on The Construct
 
+The following steps require a [The Construct account](https://app.theconstruct.ai/)
+and an active subscription or course license that includes access to the **Piper
+real-robot lab**. Confirm lab access with The Construct before subscribing;
+available labs depend on your account's permissions.
+
+We also provide a **locally deployable simulation and its source code**, so you can
+try the project without a The Construct subscription:
+[Run the local simulation](https://github.com/Cooper-Yu/piper-tictactoe-sim#quick-start).
+
 ### 1. Open the platform and connect the real robot
 
 1. Sign in to [The Construct](https://app.theconstruct.ai/).
