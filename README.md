@@ -1,5 +1,22 @@
 # Play TicTacToe
 
+## Simulation edition (Docker)
+
+Run the Piper drawing and tic-tac-toe application locally with the independent
+Gazebo simulation. The simulation edition provides the browser-based Canvas,
+Calibration and Arena interfaces.
+
+- [Simulation source and setup](https://github.com/Cooper-Yu/piper-tictactoe-sim):
+  Docker Compose instructions for Windows PowerShell and Ubuntu WSL, both services' source,
+  build recipes and license information.
+- Docker images: [simulation](https://hub.docker.com/r/cooper992/piper-tictactoe-simulation)
+  and [application](https://hub.docker.com/r/cooper992/piper-tictactoe-application).
+- Vision resources: [X/O detection model](https://huggingface.co/Cooper1112/yolo26n-xo-detection)
+  and [dataset](https://huggingface.co/datasets/Cooper1112/xo-detection).
+
+The simulation edition is maintained in its own repository. The packages below
+belong to this original project, which includes simulation and real-robot workflows.
+
 ## Package layout
 
 - `tictactoe_game` defines board rules, scoring, and move selection.
